@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111714">
+  <title>Pilihan Produk</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111714;
+      --surface: #19221e;
+      --surface-soft: #202b26;
+      --text: #f3f1e8;
+      --muted: #a4b0a7;
+      --gold: #e2bd72;
+      --teal: #72d2bb;
+      --line: rgba(226, 189, 114, .19);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 12% 0%, #26362e 0, var(--bg) 42rem);
+      color: var(--text);
+      font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main { width: min(940px, calc(100% - 32px)); margin: 0 auto; padding: 52px 0 72px; }
+    .eyebrow { color: var(--teal); font-size: .75rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 9px 0 8px; font-size: clamp(2rem, 7vw, 3.4rem); letter-spacing: -.045em; line-height: 1.08; }
+    .intro { max-width: 580px; color: var(--muted); margin: 0 0 28px; }
+    .search-wrap { position: relative; margin-bottom: 14px; }
+    .search-wrap::before { content: "⌕"; position: absolute; left: 16px; top: 9px; color: var(--gold); font-size: 1.35rem; }
+    #catalog-search {
+      width: 100%; padding: 14px 16px 14px 46px; border: 1px solid var(--line);
+      border-radius: 14px; outline: none; background: rgba(25, 34, 30, .92);
+      color: var(--text); font: inherit; transition: border-color .2s, box-shadow .2s;
+    }
+    #catalog-search:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(114, 210, 187, .12); }
+    .result-count { min-height: 24px; color: var(--muted); font-size: .85rem; margin-bottom: 14px; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 14px; }
+    .product-card {
+      display: flex; flex-direction: column; min-height: 260px; padding: 20px;
+      border: 1px solid var(--line); border-radius: 18px;
+      background: linear-gradient(145deg, rgba(32, 43, 38, .98), rgba(25, 34, 30, .96));
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .14);
+    }
+    .badges { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price-badge, .rating-badge { border-radius: 999px; padding: 5px 10px; font-size: .8rem; font-weight: 750; }
+    .price-badge { color: #201b10; background: var(--gold); }
+    .rating-badge { color: var(--teal); background: rgba(114, 210, 187, .1); }
+    h2 { margin: 18px 0 3px; font-size: 1.15rem; line-height: 1.35; }
+    .sold { color: var(--muted); font-size: .85rem; margin: 0; }
+    blockquote { margin: 18px 0; padding-left: 12px; border-left: 2px solid var(--teal); color: #d6dfd8; font-size: .92rem; }
+    blockquote.muted { color: var(--muted); }
+    .product-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      margin-top: auto; padding: 11px 14px; border: 1px solid rgba(114, 210, 187, .35);
+      border-radius: 11px; color: var(--teal); font-size: .9rem; font-weight: 750;
+      text-decoration: none; transition: background .2s, transform .2s;
+    }
+    a.product-link:hover { background: rgba(114, 210, 187, .1); transform: translateY(-1px); }
+    .unavailable { color: var(--muted); border-color: var(--line); }
+    .empty-state { grid-column: 1 / -1; color: var(--muted); padding: 28px; border: 1px dashed var(--line); border-radius: 16px; text-align: center; }
+    footer { margin-top: 30px; color: #79877d; font-size: .78rem; }
+    @media (max-width: 520px) { main { padding-top: 36px; } .product-card { min-height: 235px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">Pilihan terkurasi</div>
+      <h1>Temukan yang kamu cari.</h1>
+      <p class="intro">Produk pilihan dengan detail singkat. Cari kata kunci, lalu cek informasi lengkap di Shopee.</p>
+    </header>
+    <label class="search-wrap">
+      <span class="visually-hidden"></span>
+      <input id="catalog-search" type="search" placeholder="Cari produk atau kata kunci…" autocomplete="off" aria-label="Cari produk atau kata kunci">
+    </label>
+    <div id="result-count" class="result-count" aria-live="polite"></div>
+    <section id="product-grid" class="product-grid" aria-label="Katalog produk">
+      <article class="product-card" data-search="jas hujan ava model hoodie kanguru anti rambes lagi cari jas hujan? ada jas hujan ava model hoodie kanguru anti rembes yang cocok untuk hujan. cocok untuk: hujan lah"><div class="badges"><span class="price-badge">Rp105.000</span><span class="rating-badge"><span aria-hidden="true">★</span> 5,0</span></div><h2>JAS HUJAN AVA model HOODIE KANGURU anti rambes</h2><p class="sold">Terjual 389</p><blockquote>“Lagi cari jas hujan? Ada Jas Hujan AVA model Hoodie Kanguru anti rembes yang cocok untuk hujan.”</blockquote><a class="product-link" href="https://s.shopee.co.id/3qP436AgsQ" target="_blank" rel="noopener noreferrer">Cek di Shopee <span aria-hidden="true">↗</span></a></article>
+<article class="product-card" data-search="kahf skin energizing and brightening face wash - pembersih wajah pria cerah | merah jingga official pembersih wajah pria kahf skin energizing and brightening seharga rp29.700 yang sudah terjual lebih dari 10.000 unit! diterima dalam keadaan baik barang rusak, tidak sesuai deskripsi"><div class="badges"><span class="price-badge">Rp29.700</span><span class="rating-badge"><span aria-hidden="true">★</span> 4,9</span></div><h2>Kahf Skin Energizing and Brightening Face Wash - Pembersih Wajah Pria Cerah | Merah Jingga Official</h2><p class="sold">Terjual 10.000</p><blockquote>“Pembersih wajah pria Kahf Skin Energizing and Brightening seharga Rp29.700 yang sudah terjual lebih dari 10.000 unit!”</blockquote><a class="product-link" href="https://s.shopee.co.id/1W18kf6hoP" target="_blank" rel="noopener noreferrer">Cek di Shopee <span aria-hidden="true">↗</span></a></article>
+<article class="product-card" data-search="lampu meja lipat sebelum membeli lampu meja lipat seharga rp 225.000 dengan rating 4.8, perhatikan ulasan terkait tombol pengatur dan pengiriman. pengiriman lama tombol pengatur sulit pengiriman lama tombol pengatur sulit"><div class="badges"><span class="price-badge">Rp225.000</span><span class="rating-badge"><span aria-hidden="true">★</span> 4,8</span></div><h2>Lampu Meja Lipat</h2><p class="sold">Terjual 420</p><blockquote>“Sebelum membeli Lampu Meja Lipat seharga Rp 225.000 dengan rating 4.8, perhatikan ulasan terkait tombol pengatur dan pengiriman.”</blockquote><span class="product-link unavailable">Link Shopee tidak tersedia</span></article>
+    </section>
+    <footer>Link produk mengarah ke Shopee. Pastikan detail dan variasi produk sesuai kebutuhan.</footer>
+  </main>
+  <script>
+    const searchInput = document.getElementById("catalog-search");
+    const cards = Array.from(document.querySelectorAll(".product-card"));
+    const resultCount = document.getElementById("result-count");
+    const emptyState = document.createElement("p");
+    emptyState.className = "empty-state";
+    emptyState.textContent = "Tidak ada produk yang cocok dengan pencarian.";
+    emptyState.hidden = true;
+    document.getElementById("product-grid").appendChild(emptyState);
+    const updateResults = () => {
+      const query = searchInput.value.trim().toLocaleLowerCase("id");
+      let visible = 0;
+      cards.forEach(card => {
+        const matches = card.dataset.search.includes(query);
+        card.hidden = !matches;
+        if (matches) visible += 1;
+      });
+      emptyState.hidden = visible > 0;
+      resultCount.textContent = `${visible} produk`;
+    };
+    searchInput.addEventListener("input", updateResults);
+    updateResults();
+  </script>
+</body>
+</html>
