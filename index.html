@@ -29,9 +29,9 @@
     h1 { margin: 9px 0 8px; font-size: clamp(2rem, 7vw, 3.4rem); letter-spacing: -.045em; line-height: 1.08; }
     .intro { max-width: 580px; color: var(--muted); margin: 0 0 28px; }
     .search-wrap { position: relative; margin-bottom: 14px; }
-    .search-wrap::before { content: "⌕"; position: absolute; left: 16px; top: 9px; color: var(--gold); font-size: 1.35rem; }
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--gold); }
     #catalog-search {
-      width: 100%; padding: 14px 16px 14px 46px; border: 1px solid var(--line);
+      width: 100%; padding: 14px 16px 14px 42px; border: 1px solid var(--line);
       border-radius: 14px; outline: none; background: rgba(25, 34, 30, .92);
       color: var(--text); font: inherit; transition: border-color .2s, box-shadow .2s;
     }
@@ -48,6 +48,7 @@
       box-shadow: 0 12px 32px rgba(0, 0, 0, .14);
     }
     .product-card[hidden] { display: none !important; }
+    .product-thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; margin-bottom: 16px; }
     .badges { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .category-badge, .price-badge, .rating-badge { border-radius: 999px; padding: 5px 10px; font-size: .8rem; font-weight: 750; }
     .category-badge { color: var(--teal); background: rgba(114, 210, 187, .08); }
@@ -78,7 +79,7 @@
       <p class="intro">Produk pilihan dengan detail singkat. Cari kata kunci, lalu cek informasi lengkap di Shopee.</p>
     </header>
     <label class="search-wrap">
-      <span class="visually-hidden"></span>
+      <svg class="search-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
       <input id="catalog-search" type="search" placeholder="Cari produk atau kata kunci…" autocomplete="off" aria-label="Cari produk atau kata kunci">
     </label>
     <nav id="category-filters" class="category-filters" aria-label="Filter kategori"><button class="category-filter active" type="button" data-category-filter="" aria-pressed="true">Semua</button><button class="category-filter" type="button" data-category-filter="Lainnya" aria-pressed="false">Lainnya</button><button class="category-filter" type="button" data-category-filter="Outdoor &amp; Hujan" aria-pressed="false">Outdoor &amp; Hujan</button></nav>
